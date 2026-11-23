@@ -1,4 +1,5 @@
 from flask import Flask, jsonify
+from flask_jwt_extended import JWTManager
 
 from config import Config
 from models import db
@@ -10,8 +11,11 @@ def create_app():
     app.config.from_object(Config)
 
     db.init_app(app)
+    JWTManager(app)
 
     # ---- Register the route files (blueprints) ----
+    from routes.auth import auth_bp
+    app.register_blueprint(auth_bp)
 
     @app.get("/")
     def home():

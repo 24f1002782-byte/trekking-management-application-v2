@@ -15,6 +15,8 @@ class Config:
     ADMIN_PASSWORD = "admin123"
 
     # ---------- Login tokens (JWT) ----------
+    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "tma-v2-secret-key-change-me-1234567890")
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=8)
 
     # ---------- Redis + Celery (background jobs) ----------
 
