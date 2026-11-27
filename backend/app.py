@@ -16,6 +16,8 @@ def create_app():
     # ---- Register the route files (blueprints) ----
     from routes.auth import auth_bp
     app.register_blueprint(auth_bp)
+    from routes.admin import admin_bp
+    app.register_blueprint(admin_bp)
 
     @app.get("/")
     def home():

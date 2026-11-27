@@ -2,6 +2,12 @@
 export const menus = {
   admin: [
     { key: 'dashboard', label: 'Dashboard', icon: '🏠' },
+    { key: 'treks', label: 'Treks', icon: '⛰️' },
+    { key: 'staff', label: 'Trekking Staff', icon: '🧭' },
+    { key: 'users', label: 'Users (Trekkers)', icon: '👥' },
+    { key: 'bookings', label: 'Bookings', icon: '🎫' },
+    { key: 'search', label: 'Search', icon: '🔍' },
+    { key: 'reports', label: 'Reports', icon: '📊' },
   ],
   staff: [
     { key: 'dashboard', label: 'Dashboard', icon: '🏠' },
