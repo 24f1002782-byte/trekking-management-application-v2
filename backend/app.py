@@ -18,6 +18,8 @@ def create_app():
     app.register_blueprint(auth_bp)
     from routes.admin import admin_bp
     app.register_blueprint(admin_bp)
+    from routes.staff import staff_bp
+    app.register_blueprint(staff_bp)
 
     @app.get("/")
     def home():

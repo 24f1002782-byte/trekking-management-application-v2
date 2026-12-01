@@ -11,6 +11,7 @@ export const menus = {
   ],
   staff: [
     { key: 'dashboard', label: 'Dashboard', icon: '🏠' },
+    { key: 'treks', label: 'My Treks', icon: '⛰️' },
   ],
   trekker: [
     { key: 'dashboard', label: 'Dashboard', icon: '🏠' },

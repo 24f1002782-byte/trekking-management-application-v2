@@ -7,6 +7,9 @@ import AdminUsers from './components/AdminUsers.vue'
 import AdminBookings from './components/AdminBookings.vue'
 import AdminSearch from './components/AdminSearch.vue'
 import AdminReports from './components/AdminReports.vue'
+import StaffDashboard from './components/StaffDashboard.vue'
+import StaffTreks from './components/StaffTreks.vue'
+import StaffManageTrek from './components/StaffManageTrek.vue'
 
 export const pages = {
   admin: {
@@ -19,7 +22,9 @@ export const pages = {
     reports: AdminReports,
   },
   staff: {
-    dashboard: Welcome,
+    dashboard: StaffDashboard,
+    treks: StaffTreks,
+    'treks-manage': StaffManageTrek,
   },
   trekker: {
     dashboard: Welcome,
