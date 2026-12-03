@@ -55,3 +55,25 @@ def me():
     return jsonify(user=get_current_user().to_dict())
 
 
+@auth_bp.put("/profile")
+@role_required("admin", "staff", "trekker")
+def update_profile():
+    """Every logged in user can update his/her own profile."""
+    user = get_current_user()
+    data = request.get_json() or {}
+
+    name = (data.get("name") or "").strip()
+    if name:
+        user.name = name
+    user.contact = (data.get("contact") or "").strip()
+
+    new_password = data.get("new_password") or ""
+    if new_password:
+        if not user.check_password(data.get("current_password") or ""):
+            return jsonify(error="Current password is wrong"), 400
+        if len(new_password) < 6:
+            return jsonify(error="New password must be at least 6 characters"), 400
+        user.set_password(new_password)
+
+    db.session.commit()
+    return jsonify(message="Profile updated", user=user.to_dict())

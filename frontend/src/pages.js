@@ -1,5 +1,4 @@
 // Connects a menu key to the page (component) that is shown
-import Welcome from './components/Welcome.vue'
 import AdminDashboard from './components/AdminDashboard.vue'
 import AdminTreks from './components/AdminTreks.vue'
 import AdminStaff from './components/AdminStaff.vue'
@@ -10,6 +9,11 @@ import AdminReports from './components/AdminReports.vue'
 import StaffDashboard from './components/StaffDashboard.vue'
 import StaffTreks from './components/StaffTreks.vue'
 import StaffManageTrek from './components/StaffManageTrek.vue'
+import UserDashboard from './components/UserDashboard.vue'
+import BrowseTreks from './components/BrowseTreks.vue'
+import MyBookings from './components/MyBookings.vue'
+import History from './components/History.vue'
+import Profile from './components/Profile.vue'
 
 export const pages = {
   admin: {
@@ -20,13 +24,19 @@ export const pages = {
     bookings: AdminBookings,
     search: AdminSearch,
     reports: AdminReports,
+    settings: Profile
   },
   staff: {
     dashboard: StaffDashboard,
     treks: StaffTreks,
     'treks-manage': StaffManageTrek,
+    profile: Profile
   },
   trekker: {
-    dashboard: Welcome,
+    dashboard: UserDashboard,
+    browse: BrowseTreks,
+    bookings: MyBookings,
+    history: History,
+    profile: Profile
   }
 }

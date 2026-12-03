@@ -20,6 +20,8 @@ def create_app():
     app.register_blueprint(admin_bp)
     from routes.staff import staff_bp
     app.register_blueprint(staff_bp)
+    from routes.trekker import trekker_bp
+    app.register_blueprint(trekker_bp)
 
     @app.get("/")
     def home():

@@ -1,0 +1,46 @@
+<script setup>
+import { ref, onMounted } from 'vue'
+import { api, fmtDate } from '../api.js'
+import StatusBadge from './StatusBadge.vue'
+
+const history = ref([])
+const error = ref('')
+
+async function load() {
+  try {
+    history.value = (await api('/my/history')).history
+  } catch (e) {
+    error.value = e.message
+  }
+}
+
+
+onMounted(load)
+</script>
+
+<template>
+  <div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">Trekking History</h4>
+    </div>
+    <div v-if="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="panel">
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>Trek Name</th><th>Location</th><th>Trek Dates</th><th>Completed On</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr v-for="h in history" :key="h.id">
+              <td>{{ h.trek_name }}</td><td>{{ h.location }}</td>
+              <td class="small">{{ fmtDate(h.start_date) }} - {{ fmtDate(h.end_date) }}</td>
+              <td>{{ h.status === 'Completed' ? fmtDate(h.completed_on) : '-' }}</td>
+              <td><StatusBadge :text="h.status" /></td>
+            </tr>
+            <tr v-if="!history.length"><td colspan="5" class="text-center text-muted">No trekking history yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-primary small mt-3 mb-0">ℹ️ History shows all your completed and cancelled treks.</div>
+    </div>
+  </div>
+</template>
