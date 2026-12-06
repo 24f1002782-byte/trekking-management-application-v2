@@ -332,3 +332,14 @@ def reports():
 
 
 # -------------------------------------------------------------------- History
+@admin_bp.get("/history")
+@role_required("admin")
+def history():
+    """All completed treks with the list of trekkers who took part."""
+    treks = Trek.query.filter_by(status="Completed").order_by(Trek.end_date.desc()).all()
+    result = []
+    for t in treks:
+        item = t.to_dict()
+        item["participants"] = [b.user.name for b in t.bookings if b.status == "Completed"]
+        result.append(item)
+    return jsonify(history=result)

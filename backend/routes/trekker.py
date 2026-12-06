@@ -92,3 +92,19 @@ def my_history():
     return jsonify(history=[b.to_dict() for b in bookings])
 
 
+@trekker_bp.post("/my/bookings/<int:booking_id>/cancel")
+@role_required("trekker")
+def cancel_booking(booking_id):
+    user = get_current_user()
+    booking = db.session.get(Booking, booking_id)
+    if booking is None or booking.user_id != user.id:  # users can only touch their own bookings
+        return jsonify(error="Booking not found"), 404
+    if booking.status != "Booked":
+        return jsonify(error="Only active bookings can be cancelled"), 400
+    if booking.trek.progress != "Not Started":
+        return jsonify(error="This trek has already started, it cannot be cancelled"), 400
+
+    booking.status = "Cancelled"
+    booking.trek.available_slots += 1
+    db.session.commit()
+    return jsonify(message="Booking cancelled")

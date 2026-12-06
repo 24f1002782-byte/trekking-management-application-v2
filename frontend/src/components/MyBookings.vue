@@ -5,6 +5,7 @@ import StatusBadge from './StatusBadge.vue'
 
 const bookings = ref([])
 const error = ref('')
+const message = ref('')
 
 async function load() {
   try {
@@ -14,6 +15,18 @@ async function load() {
   }
 }
 
+async function cancel(b) {
+  if (!confirm('Cancel your booking for "' + b.trek_name + '"?')) return
+  error.value = ''
+  message.value = ''
+  try {
+    const data = await api('/my/bookings/' + b.id + '/cancel', 'POST')
+    message.value = data.message
+    await load()
+  } catch (e) {
+    error.value = e.message
+  }
+}
 
 onMounted(load)
 </script>
@@ -22,6 +35,7 @@ onMounted(load)
   <div>
     <h4 class="mb-3">My Bookings</h4>
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
+    <div v-if="message" class="alert alert-success">{{ message }}</div>
     <div class="panel">
       <div class="table-responsive">
         <table class="table align-middle mb-0">
@@ -32,6 +46,7 @@ onMounted(load)
               <td class="small">{{ fmtDate(b.start_date) }} - {{ fmtDate(b.end_date) }}</td>
               <td><StatusBadge :text="b.status" /></td><td><StatusBadge :text="b.trek_status" /></td>
               <td><StatusBadge :text="b.trek_progress" /></td>
+              <td><button v-if="b.trek_progress === 'Not Started'" class="btn btn-sm btn-outline-danger" @click="cancel(b)">Cancel</button></td>
             </tr>
             <tr v-if="!bookings.length"><td colspan="8" class="text-center text-muted">You have no active bookings</td></tr>
           </tbody>

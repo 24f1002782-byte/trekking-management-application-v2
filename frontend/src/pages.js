@@ -6,9 +6,11 @@ import AdminUsers from './components/AdminUsers.vue'
 import AdminBookings from './components/AdminBookings.vue'
 import AdminSearch from './components/AdminSearch.vue'
 import AdminReports from './components/AdminReports.vue'
+import AdminHistory from './components/AdminHistory.vue'
 import StaffDashboard from './components/StaffDashboard.vue'
 import StaffTreks from './components/StaffTreks.vue'
 import StaffManageTrek from './components/StaffManageTrek.vue'
+import StaffParticipants from './components/StaffParticipants.vue'
 import UserDashboard from './components/UserDashboard.vue'
 import BrowseTreks from './components/BrowseTreks.vue'
 import MyBookings from './components/MyBookings.vue'
@@ -22,6 +24,7 @@ export const pages = {
     staff: AdminStaff,
     users: AdminUsers,
     bookings: AdminBookings,
+    history: AdminHistory,
     search: AdminSearch,
     reports: AdminReports,
     settings: Profile
@@ -30,6 +33,7 @@ export const pages = {
     dashboard: StaffDashboard,
     treks: StaffTreks,
     'treks-manage': StaffManageTrek,
+    participants: StaffParticipants,
     profile: Profile
   },
   trekker: {

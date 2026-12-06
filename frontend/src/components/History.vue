@@ -4,11 +4,12 @@ import { api, fmtDate } from '../api.js'
 import StatusBadge from './StatusBadge.vue'
 
 const history = ref([])
+const status = ref('')
 const error = ref('')
 
 async function load() {
   try {
-    history.value = (await api('/my/history')).history
+    history.value = (await api('/my/history?status=' + status.value)).history
   } catch (e) {
     error.value = e.message
   }
@@ -26,6 +27,9 @@ onMounted(load)
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
     <div class="panel">
+      <select v-model="status" class="form-select mb-3" style="max-width: 220px" @change="load">
+        <option value="">Status: All</option><option>Completed</option><option>Cancelled</option>
+      </select>
       <div class="table-responsive">
         <table class="table align-middle mb-0">
           <thead><tr><th>Trek Name</th><th>Location</th><th>Trek Dates</th><th>Completed On</th><th>Status</th></tr></thead>

@@ -6,6 +6,7 @@ export const menus = {
     { key: 'staff', label: 'Trekking Staff', icon: '🧭' },
     { key: 'users', label: 'Users (Trekkers)', icon: '👥' },
     { key: 'bookings', label: 'Bookings', icon: '🎫' },
+    { key: 'history', label: 'History', icon: '🕘' },
     { key: 'search', label: 'Search', icon: '🔍' },
     { key: 'reports', label: 'Reports', icon: '📊' },
     { key: 'settings', label: 'Settings', icon: '⚙️' }
@@ -13,6 +14,7 @@ export const menus = {
   staff: [
     { key: 'dashboard', label: 'Dashboard', icon: '🏠' },
     { key: 'treks', label: 'My Treks', icon: '⛰️' },
+    { key: 'participants', label: 'Participants', icon: '👥' },
     { key: 'profile', label: 'Profile', icon: '👤' }
   ],
   trekker: [

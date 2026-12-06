@@ -134,3 +134,11 @@ def remove_participant(trek_id, booking_id):
     return jsonify(message="Participant removed")
 
 
+@staff_bp.get("/participants")
+@role_required("staff")
+def all_participants():
+    """Participant records of every trek assigned to this staff member."""
+    treks = my_treks()
+    ids = [t.id for t in treks]
+    bookings = Booking.query.filter(Booking.trek_id.in_(ids)).order_by(Booking.booking_date.desc()).all() if ids else []
+    return jsonify(participants=[b.to_dict() for b in bookings], treks=[t.to_dict() for t in treks])
