@@ -2,10 +2,12 @@
 import { ref, onMounted } from 'vue'
 import { api, fmtDate } from '../api.js'
 import StatusBadge from './StatusBadge.vue'
+import Alerts from './Alerts.vue'
 
 const history = ref([])
 const status = ref('')
 const error = ref('')
+const message = ref('')
 
 async function load() {
   try {
@@ -15,6 +17,16 @@ async function load() {
   }
 }
 
+async function exportCsv() {
+  error.value = ''
+  message.value = ''
+  try {
+    const data = await api('/export', 'POST')
+    message.value = data.message
+  } catch (e) {
+    error.value = e.message
+  }
+}
 
 onMounted(load)
 </script>
@@ -23,8 +35,11 @@ onMounted(load)
   <div>
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h4 class="mb-0">Trekking History</h4>
+      <button class="btn btn-outline-primary" @click="exportCsv">⬇ Export CSV</button>
     </div>
+    <Alerts />
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
+    <div v-if="message" class="alert alert-success">{{ message }}</div>
 
     <div class="panel">
       <select v-model="status" class="form-select mb-3" style="max-width: 220px" @change="load">

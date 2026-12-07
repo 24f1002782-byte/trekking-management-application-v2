@@ -3,6 +3,7 @@ import { ref, onMounted, inject } from 'vue'
 import { api, fmtDate } from '../api.js'
 import TrekCard from './TrekCard.vue'
 import StatusBadge from './StatusBadge.vue'
+import Alerts from './Alerts.vue'
 
 const nav = inject('nav')
 const treks = ref([])
@@ -41,6 +42,7 @@ onMounted(load)
 <template>
   <div>
     <h4 class="mb-3">Welcome, {{ nav.user.name }}!</h4>
+    <Alerts />
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <div v-if="message" class="alert alert-success">{{ message }}</div>
 

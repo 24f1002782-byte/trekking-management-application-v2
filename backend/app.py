@@ -22,6 +22,8 @@ def create_app():
     app.register_blueprint(staff_bp)
     from routes.trekker import trekker_bp
     app.register_blueprint(trekker_bp)
+    from routes.export import export_bp
+    app.register_blueprint(export_bp)
 
     @app.get("/")
     def home():

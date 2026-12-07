@@ -7,3 +7,4 @@ from models.user import User
 from models.staff_profile import StaffProfile
 from models.trek import Trek
 from models.booking import Booking
+from models.notification import Notification

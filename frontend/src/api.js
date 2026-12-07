@@ -63,3 +63,12 @@ export function fmtDate(text) {
 }
 
 // Downloads a file from the API (the login token must be sent, so we use fetch)
+export async function downloadFile(path, filename) {
+  const response = await fetch('/api' + path, { headers: { Authorization: 'Bearer ' + getToken() } })
+  if (!response.ok) throw new Error('Download failed')
+  const blob = await response.blob()
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = filename
+  link.click()
+}
