@@ -39,3 +39,5 @@ class Config:
     GCHAT_WEBHOOK_URL = os.environ.get("GCHAT_WEBHOOK_URL", "")
 
     # ---------- Redis cache ----------
+    CACHE_REDIS_URL = os.environ.get("CACHE_REDIS_URL", "redis://localhost:6379/2")
+    CACHE_TTL_SECONDS = 60

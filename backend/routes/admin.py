@@ -4,6 +4,7 @@ from sqlalchemy import func
 from models import db, User, StaffProfile, Trek, Booking
 from routes.decorators import role_required
 from routes.helpers import parse_date, matches
+from cache import clear_trek_cache
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/api/admin")
 
@@ -104,6 +105,7 @@ def create_trek():
     trek = Trek(**values, available_slots=values["total_slots"], progress="Not Started")
     db.session.add(trek)
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek created", trek=trek.to_dict()), 201
 
 
@@ -125,6 +127,7 @@ def update_trek(trek_id):
         setattr(trek, key, value)
     trek.available_slots = trek.total_slots - registered
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek updated", trek=trek.to_dict())
 
 
@@ -136,6 +139,7 @@ def delete_trek(trek_id):
         return jsonify(error="Trek not found"), 404
     db.session.delete(trek)  # its bookings are deleted with it
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek removed")
 
 
@@ -156,6 +160,7 @@ def assign_staff(trek_id):
     else:
         trek.staff_id = None
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Staff assigned", trek=trek.to_dict())
 
 

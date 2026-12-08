@@ -3,6 +3,7 @@ from flask import Blueprint, request, jsonify
 
 from models import db, Trek, Booking
 from routes.decorators import role_required, get_current_user
+from cache import clear_trek_cache
 
 staff_bp = Blueprint("staff", __name__, url_prefix="/api/staff")
 
@@ -84,6 +85,7 @@ def update_trek(trek_id):
         trek.total_slots = trek.registered_count() + slots  # keeps the numbers consistent
 
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek updated", trek=trek.to_dict())
 
 
@@ -114,6 +116,7 @@ def update_progress(trek_id):
         if trek.status == "Open":
             trek.status = "Closed"  # no new bookings once the trek has started
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek marked as " + new, trek=trek.to_dict())
 
 
@@ -131,6 +134,7 @@ def remove_participant(trek_id, booking_id):
     booking.status = "Cancelled"
     trek.available_slots += 1
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Participant removed")
 
 

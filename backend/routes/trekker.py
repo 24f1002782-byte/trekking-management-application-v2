@@ -2,9 +2,11 @@ from flask import Blueprint, request, jsonify
 
 from models import db, Trek, Booking
 from routes.decorators import role_required, get_current_user
+from cache import get_or_set, clear_trek_cache
 
 trekker_bp = Blueprint("trekker", __name__, url_prefix="/api")
 
+TREK_CACHE_KEY = "treks:visible"
 
 
 def load_visible_treks():
@@ -16,7 +18,7 @@ def load_visible_treks():
 @trekker_bp.get("/treks")
 @role_required("trekker")
 def list_treks():
-    all_treks = load_visible_treks()
+    all_treks, cache_state = get_or_set(TREK_CACHE_KEY, load_visible_treks)  # Redis cache
     treks = all_treks
 
     # ---- search and filters ----
@@ -40,6 +42,7 @@ def list_treks():
 
     locations = sorted({t["location"] for t in all_treks})
     response = jsonify(treks=treks, locations=locations)
+    response.headers["X-Cache"] = cache_state
     return response
 
 
@@ -64,6 +67,7 @@ def book_trek(trek_id):
     trek.available_slots -= 1
     db.session.add(booking)
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Trek booked successfully!", booking=booking.to_dict()), 201
 
 
@@ -107,4 +111,5 @@ def cancel_booking(booking_id):
     booking.status = "Cancelled"
     booking.trek.available_slots += 1
     db.session.commit()
+    clear_trek_cache()
     return jsonify(message="Booking cancelled")
