@@ -23,15 +23,25 @@ def send_daily_reminders():
         Trek.start_date <= last_day,
     ).all()
 
+    sent = 0
+    failed = []
     for b in bookings:
         trek = b.trek
         days_left = (trek.start_date - today).days
         text = ("Hi %s, reminder: your trek '%s' (%s) starts on %s (in %d day(s)). "
                 "Instructions: carry a photo ID, a water bottle, warm clothes and reach the meeting point on time."
                 % (b.user.name, trek.name, trek.location, trek.start_date.strftime("%d %b %Y"), days_left))
-        send_email(b.user.email, "Trek reminder: " + trek.name, "<p>%s</p>" % text)
+        try:
+            send_email(b.user.email, "Trek reminder: " + trek.name, "<p>%s</p>" % text)
+            sent += 1
+        except Exception as error:  # one wrong email must not stop the other reminders
+            failed.append("%s (%s)" % (b.user.email, error))
         send_gchat(text)
-    return "Reminders sent: %d" % len(bookings)
+    if not bookings:
+        return "Reminders sent: 0 (no booked trek starts in the next %d days)" % Config.REMINDER_DAYS_AHEAD
+    if failed:
+        raise RuntimeError("Reminders sent: %d, failed: %d -> %s" % (sent, len(failed), "; ".join(failed)))
+    return "Reminders sent: %d" % sent
 
 
 # ----------------------------------------------------------------------------
@@ -72,14 +82,10 @@ def send_monthly_report(year=None, month=None):
     </table>
     """ % (title, len(treks), participants, popular)
 
-    os.makedirs(Config.OUTBOX_FOLDER, exist_ok=True)
-    report_path = os.path.join(Config.OUTBOX_FOLDER, "monthly_report_%d_%02d.html" % (year, month))
-    with open(report_path, "w", encoding="utf-8") as f:
-        f.write(html)
 
     admin = User.query.filter_by(role="admin").first()
     send_email(admin.email, "Monthly trekking report - " + title, html)
-    return "Report created for " + title
+    return "Monthly report emailed to %s for %s" % (admin.email, title)
 
 
 # ----------------------------------------------------------------------------

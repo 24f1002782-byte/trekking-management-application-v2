@@ -1,42 +1,47 @@
 import json
-import os
-import smtplib
 import urllib.request
-from datetime import datetime
+import smtplib
 from email.mime.text import MIMEText
 
 from config import Config
 
 
+
+
 def send_email(to_email, subject, html_body):
     """
-    Sends an HTML email.
-    If no MAIL_SERVER is configured (the normal case on a student laptop),
-    the email is saved as an .html file in backend/outbox/ so you can open it.
+    Sends an HTML email through a real SMTP mail server (Gmail, Outlook, ...).
+    The server details come from the MAIL_* settings in config.py.
+    There is no fallback: if something is wrong an error is raised, so the Celery task fails
+    and you can read the reason in the Celery worker terminal.
     """
-    if Config.MAIL_SERVER:
-        try:
-            msg = MIMEText(html_body, "html")
-            msg["Subject"] = subject
-            msg["From"] = Config.MAIL_FROM
-            msg["To"] = to_email
-            with smtplib.SMTP(Config.MAIL_SERVER, Config.MAIL_PORT) as server:
-                server.starttls()
-                if Config.MAIL_USERNAME:
-                    server.login(Config.MAIL_USERNAME, Config.MAIL_PASSWORD)
-                server.send_message(msg)
-            return "sent"
-        except Exception as error:
-            print("Could not send email:", error)
+    if not (Config.MAIL_SERVER and Config.MAIL_USERNAME and Config.MAIL_PASSWORD):
+        raise RuntimeError("Email is not configured. Set MAIL_SERVER, MAIL_USERNAME and MAIL_PASSWORD.")
 
-    os.makedirs(Config.OUTBOX_FOLDER, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-    filename = "email_%s_%s.html" % (stamp, to_email.replace("@", "_at_"))
-    path = os.path.join(Config.OUTBOX_FOLDER, filename)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("<p><b>To:</b> %s<br><b>Subject:</b> %s</p><hr>%s" % (to_email, subject, html_body))
-    print("Email saved to", path)
-    return "saved"
+    msg = MIMEText(html_body, "html", "utf-8")
+    msg["Subject"] = subject
+    msg["From"] = Config.MAIL_FROM or Config.MAIL_USERNAME
+    msg["To"] = to_email
+
+    if Config.MAIL_PORT == 465:  # SSL from the start
+        server = smtplib.SMTP_SSL(Config.MAIL_SERVER, Config.MAIL_PORT, timeout=30)
+    else:  # normally port 587: connect, then switch to a secure connection (STARTTLS)
+        server = smtplib.SMTP(Config.MAIL_SERVER, Config.MAIL_PORT, timeout=30)
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
+    try:
+        server.login(Config.MAIL_USERNAME, Config.MAIL_PASSWORD)
+        server.send_message(msg)
+    except smtplib.SMTPAuthenticationError:
+        raise RuntimeError("Mail login failed. Check MAIL_USERNAME and MAIL_PASSWORD "
+                           "(for Gmail you must use an App Password, not your normal password).")
+    finally:
+        try:
+            server.quit()
+        except Exception:
+            pass
+    return "sent"
 
 
 def send_gchat(text):

@@ -16,6 +16,14 @@ def create_admin():
         db.session.add(admin)
         db.session.commit()
         print("Admin account created ->", Config.ADMIN_EMAIL)
+    elif admin.email != Config.ADMIN_EMAIL:
+        # The Admin email was changed with the ADMIN_EMAIL setting (the monthly report is sent here)
+        if User.query.filter_by(email=Config.ADMIN_EMAIL).first():
+            print("ADMIN_EMAIL is already used by another user, Admin email not changed")
+        else:
+            admin.email = Config.ADMIN_EMAIL
+            db.session.commit()
+            print("Admin email updated ->", Config.ADMIN_EMAIL)
 
 
 if __name__ == "__main__":

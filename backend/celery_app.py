@@ -28,6 +28,11 @@ celery = Celery(
     include=["tasks"],
 )
 
+# Celery's default "prefork" pool does NOT work on Windows (tasks fail with
+# "not enough values to unpack"). "solo" works everywhere, so use it on Windows.
+celery.conf.worker_pool = os.environ.get("CELERY_POOL", "solo" if os.name == "nt" else "prefork")
+celery.conf.broker_connection_retry_on_startup = True
+
 # ---- Celery Beat: scheduled jobs ----
 celery.conf.timezone = "Asia/Kolkata"
 celery.conf.beat_schedule = {
