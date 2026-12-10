@@ -34,9 +34,9 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <div>
     <div v-for="n in alerts" :key="n.id" class="alert alert-success d-flex justify-content-between align-items-center">
-      <span>🔔 {{ n.message }}</span>
+      <span>{{ n.message }}</span>
       <span>
-        <button v-if="n.link" class="btn btn-sm btn-success me-2" @click="download(n)">⬇ Download CSV</button>
+        <button v-if="n.link" class="btn btn-sm btn-success me-2" @click="download(n)">Download CSV</button>
         <button class="btn btn-sm btn-outline-secondary" @click="dismiss(n)">Dismiss</button>
       </span>
     </div>

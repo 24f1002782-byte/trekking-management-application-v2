@@ -104,11 +104,11 @@ onMounted(load)
         <button class="btn btn-outline-secondary" @click="showForm = false">Cancel</button>
         <button class="btn btn-primary" @click="save">{{ editingId ? 'Update Staff' : 'Create Staff' }}</button>
       </div>
-      <div class="alert alert-primary small mt-3 mb-0">ℹ️ Give the staff member the email and password so they can login.</div>
+      <div class="alert alert-primary small mt-3 mb-0">Give the staff member the email and password so they can login.</div>
     </div>
 
     <div v-else class="panel">
-      <input v-model="q" class="form-control mb-3" placeholder="🔍 Search trekking staff by name or ID (example: TS001)..." @input="load" />
+      <input v-model="q" class="form-control mb-3" placeholder="Search trekking staff by name or ID (example: TS001)..." @input="load" />
       <div class="table-responsive">
         <table class="table align-middle mb-0">
           <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Assigned Treks</th><th>Status</th><th>Action</th></tr></thead>
@@ -127,7 +127,7 @@ onMounted(load)
           </tbody>
         </table>
       </div>
-      <div class="alert alert-primary small mt-3 mb-0">ℹ️ Blacklisted staff cannot login or access the system.</div>
+      <div class="alert alert-primary small mt-3 mb-0">Blacklisted staff cannot login or access the system.</div>
     </div>
   </div>
 </template>

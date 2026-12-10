@@ -13,20 +13,20 @@ function isActive(key) {
 <template>
   <div class="d-flex">
     <aside class="sidebar p-3 d-flex flex-column">
-      <div class="brand">🏔️ Trekking Management Application</div>
+      <div class="brand">Trekking Management Application</div>
       <nav>
         <button v-for="item in menu" :key="item.key" class="menu-item"
                 :class="{ active: isActive(item.key) }" @click="emit('navigate', item.key)">
-          {{ item.icon }} {{ item.label }}
+          {{ item.label }}
         </button>
       </nav>
-      <button class="menu-item mt-auto" @click="emit('logout')">🚪 Logout</button>
+      <button class="menu-item mt-auto" @click="emit('logout')">Logout</button>
     </aside>
 
     <div class="flex-grow-1 main-area">
       <header class="topbar">
         <span class="fw-semibold">Trekking Management Application</span>
-        <span>👤 {{ user.name }} <span class="text-muted small">({{ roleNames[user.role] }})</span></span>
+        <span>{{ user.name }} <span class="text-muted small">({{ roleNames[user.role] }})</span></span>
       </header>
       <main class="p-4">
         <slot />

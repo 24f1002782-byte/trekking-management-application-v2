@@ -102,7 +102,7 @@ onMounted(load)
               <button class="btn btn-outline-success btn-sm" @click="mark('Completed')">Mark as Completed</button>
             </div>
           </div>
-          <div v-else class="alert alert-primary mb-0">✅ This trek is completed.</div>
+          <div v-else class="alert alert-primary mb-0"> This trek is completed.</div>
         </div>
       </div>
 

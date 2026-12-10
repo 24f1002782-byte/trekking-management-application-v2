@@ -23,7 +23,6 @@ body { background: #f4f7fc; font-family: "Segoe UI", Arial, sans-serif; }
 .stat-card { background: #fff; border: 1px solid #e5e9f2; border-radius: 12px; padding: 16px; display: flex;
   justify-content: space-between; align-items: center; }
 .stat-card .num { font-size: 2rem; font-weight: 700; line-height: 1; }
-.stat-card .icon { font-size: 2rem; }
 .panel { background: #fff; border: 1px solid #e5e9f2; border-radius: 12px; padding: 18px; }
 .trek-card { border-radius: 12px; overflow: hidden; border: 1px solid #e5e9f2; }
 .trek-img { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem;

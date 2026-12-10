@@ -86,7 +86,7 @@ onMounted(load)
 
     <div v-if="selected" class="popup-back" @click.self="selected = null">
       <div class="popup">
-        <div class="trek-img rounded mb-3">⛰️</div>
+        <div class="trek-img rounded mb-3"></div>
         <h5>{{ selected.name }} <StatusBadge :text="selected.status" /></h5>
         <table class="table table-sm">
           <tbody>
@@ -100,7 +100,7 @@ onMounted(load)
         </table>
         <p class="small text-muted">{{ selected.description }}</p>
         <div class="d-flex gap-2">
-          <button v-if="bookedIds.includes(selected.id)" class="btn btn-success" disabled>Booked ✓</button>
+          <button v-if="bookedIds.includes(selected.id)" class="btn btn-success" disabled>Booked</button>
           <button v-else-if="selected.status === 'Open' && selected.available_slots > 0" class="btn btn-primary" @click="book(selected)">Book Now</button>
           <button v-else class="btn btn-secondary" disabled>Not Available</button>
           <button class="btn btn-outline-secondary" @click="selected = null">Close</button>

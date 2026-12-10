@@ -39,7 +39,7 @@ onMounted(load)
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <div v-if="message" class="alert alert-success">{{ message }}</div>
     <div class="panel">
-      <input v-model="q" class="form-control mb-3" placeholder="🔍 Search users by name or ID (example: U001)..." @input="load" />
+      <input v-model="q" class="form-control mb-3" placeholder="Search users by name or ID (example: U001)..." @input="load" />
       <div class="table-responsive">
         <table class="table align-middle mb-0">
           <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead>
@@ -56,7 +56,7 @@ onMounted(load)
           </tbody>
         </table>
       </div>
-      <div class="alert alert-primary small mt-3 mb-0">ℹ️ Blacklisted users cannot login or book treks.</div>
+      <div class="alert alert-primary small mt-3 mb-0">Blacklisted users cannot login or book treks.</div>
     </div>
   </div>
 </template>

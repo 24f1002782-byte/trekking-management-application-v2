@@ -35,7 +35,7 @@ onMounted(load)
   <div>
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h4 class="mb-0">Trekking History</h4>
-      <button class="btn btn-outline-primary" @click="exportCsv">⬇ Export CSV</button>
+      <button class="btn btn-outline-primary" @click="exportCsv">Export CSV</button>
     </div>
     <Alerts />
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
@@ -59,7 +59,7 @@ onMounted(load)
           </tbody>
         </table>
       </div>
-      <div class="alert alert-primary small mt-3 mb-0">ℹ️ History shows all your completed and cancelled treks.</div>
+      <div class="alert alert-primary small mt-3 mb-0">History shows all your completed and cancelled treks.</div>
     </div>
   </div>
 </template>

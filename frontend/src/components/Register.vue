@@ -44,7 +44,7 @@ async function register() {
         Already have an account? <a href="#" @click.prevent="emit('show-login')">Login here</a>
       </p>
       <div class="alert alert-primary small mb-0">
-        ℹ️ <b>Note:</b> Only Users (Trekkers) can register themselves. Trekking Staff are created by Admin.
+        <b>Note:</b> Only Users (Trekkers) can register themselves. Trekking Staff are created by Admin.
       </div>
     </div>
   </div>

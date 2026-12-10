@@ -34,7 +34,7 @@ onMounted(async () => {
           </tbody>
         </table>
       </div>
-      <div class="alert alert-primary small mt-3 mb-0">ℹ️ Shows every completed trek with the trekkers who took part.</div>
+      <div class="alert alert-primary small mt-3 mb-0">Shows every completed trek with the trekkers who took part.</div>
     </div>
   </div>
 </template>

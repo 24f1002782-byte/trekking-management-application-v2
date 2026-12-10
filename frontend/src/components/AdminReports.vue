@@ -24,10 +24,10 @@ function percent(value, total) {
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <div v-if="data">
       <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Total Treks</div><div class="num">{{ data.total_treks }}</div></div><div class="icon">⛰️</div></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Completed Treks</div><div class="num">{{ data.completed_treks }}</div></div><div class="icon">✅</div></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Total Bookings</div><div class="num">{{ data.total_bookings }}</div></div><div class="icon">🎫</div></div></div>
-        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Participants</div><div class="num">{{ data.total_participants }}</div></div><div class="icon">👥</div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Total Treks</div><div class="num">{{ data.total_treks }}</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Completed Treks</div><div class="num">{{ data.completed_treks }}</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Total Bookings</div><div class="num">{{ data.total_bookings }}</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="stat-card"><div><div class="text-muted small">Participants</div><div class="num">{{ data.total_participants }}</div></div></div></div>
       </div>
 
       <div class="row g-3">

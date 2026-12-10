@@ -22,9 +22,9 @@ onMounted(async () => {
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <div v-if="data">
       <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Assigned Treks</div><div class="num">{{ data.assigned_treks }}</div></div><div class="icon">⛰️</div></div></div>
-        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Total Participants</div><div class="num">{{ data.total_participants }}</div></div><div class="icon">👥</div></div></div>
-        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Ongoing Treks</div><div class="num">{{ data.ongoing_treks }}</div></div><div class="icon">🥾</div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Assigned Treks</div><div class="num">{{ data.assigned_treks }}</div></div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Total Participants</div><div class="num">{{ data.total_participants }}</div></div></div></div>
+        <div class="col-md-4"><div class="stat-card"><div><div class="text-muted small">Ongoing Treks</div><div class="num">{{ data.ongoing_treks }}</div></div></div></div>
       </div>
 
       <div class="panel">

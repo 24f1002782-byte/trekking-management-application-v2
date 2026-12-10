@@ -29,11 +29,11 @@ async function login() {
     <div class="auth-card p-4" style="max-width: 820px; width: 100%">
       <div class="row g-4">
         <div class="col-md-6">
-          <h3 class="text-primary fw-bold">🏔️ Trekking Management Application</h3>
+          <h3 class="text-primary fw-bold">Trekking Management Application</h3>
           <p class="text-muted small mb-3">ROLES</p>
-          <div class="role-box">🛡️ Admin</div>
-          <div class="role-box">🧭 Trekking Staff</div>
-          <div class="role-box">🥾 User (Trekker)</div>
+          <div class="role-box">Admin</div>
+          <div class="role-box">Trekking Staff</div>
+          <div class="role-box">User (Trekker)</div>
         </div>
         <div class="col-md-6">
           <h4 class="text-center mb-1">Welcome Back!</h4>
@@ -56,7 +56,7 @@ async function login() {
         </div>
       </div>
       <div class="alert alert-primary small mt-4 mb-0">
-        ℹ️ <b>Note:</b> Only Users (Trekkers) can register themselves. Trekking Staff are created by Admin.
+        <b>Note:</b> Only Users (Trekkers) can register themselves. Trekking Staff are created by Admin.
       </div>
     </div>
   </div>

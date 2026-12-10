@@ -136,7 +136,7 @@ onMounted(() => {
     </div>
 
     <div class="panel">
-      <input v-model="q" class="form-control mb-3" placeholder="🔍 Search treks by name or ID..." @input="load" />
+      <input v-model="q" class="form-control mb-3" placeholder="Search treks by name or ID..." @input="load" />
       <div class="table-responsive">
         <table class="table align-middle mb-0">
           <thead><tr><th>ID</th><th>Trek Name</th><th>Location</th><th>Difficulty</th><th>Dates</th><th>Slots</th><th>Status</th><th>Staff</th><th>Actions</th></tr></thead>
@@ -148,8 +148,8 @@ onMounted(() => {
               <td><StatusBadge :text="t.status" /></td>
               <td>{{ t.staff_name || '-' }}</td>
               <td class="text-nowrap">
-                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" @click="openEdit(t)">✏️</button>
-                <button class="btn btn-sm btn-outline-danger" title="Remove" @click="remove(t)">🗑️</button>
+                <button class="btn btn-sm btn-outline-primary me-1" title="Edit" @click="openEdit(t)">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" title="Remove" @click="remove(t)">Remove</button>
               </td>
             </tr>
             <tr v-if="!treks.length"><td colspan="9" class="text-center text-muted">No treks found</td></tr>

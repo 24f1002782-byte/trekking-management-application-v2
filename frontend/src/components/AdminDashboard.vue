@@ -23,16 +23,16 @@ onMounted(async () => {
     <div v-if="data">
       <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
-          <div class="stat-card"><div><div class="text-muted small">Total Treks</div><div class="num">{{ data.total_treks }}</div></div><div class="icon">⛰️</div></div>
+          <div class="stat-card"><div><div class="text-muted small">Total Treks</div><div class="num">{{ data.total_treks }}</div></div></div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="stat-card"><div><div class="text-muted small">Total Users (Trekkers)</div><div class="num">{{ data.total_users }}</div></div><div class="icon">👥</div></div>
+          <div class="stat-card"><div><div class="text-muted small">Total Users (Trekkers)</div><div class="num">{{ data.total_users }}</div></div></div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="stat-card"><div><div class="text-muted small">Total Trekking Staff</div><div class="num">{{ data.total_staff }}</div></div><div class="icon">🧭</div></div>
+          <div class="stat-card"><div><div class="text-muted small">Total Trekking Staff</div><div class="num">{{ data.total_staff }}</div></div></div>
         </div>
         <div class="col-6 col-lg-3">
-          <div class="stat-card"><div><div class="text-muted small">Total Bookings</div><div class="num">{{ data.total_bookings }}</div></div><div class="icon">🎫</div></div>
+          <div class="stat-card"><div><div class="text-muted small">Total Bookings</div><div class="num">{{ data.total_bookings }}</div></div></div>
         </div>
       </div>
 

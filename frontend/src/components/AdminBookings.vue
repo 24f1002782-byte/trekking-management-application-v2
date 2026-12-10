@@ -26,7 +26,7 @@ onMounted(load)
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <div class="panel">
       <div class="row g-2 mb-3">
-        <div class="col-md-8"><input v-model="q" class="form-control" placeholder="🔍 Search by user name, trek name or booking ID..." @input="load" /></div>
+        <div class="col-md-8"><input v-model="q" class="form-control" placeholder="Search by user name, trek name or booking ID..." @input="load" /></div>
         <div class="col-md-4">
           <select v-model="status" class="form-select" @change="load">
             <option value="">Status: All</option><option>Booked</option><option>Cancelled</option><option>Completed</option>
